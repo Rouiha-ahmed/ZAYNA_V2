@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { brand } from "@/config/brand";
 import { buildCsv } from "@/lib/customer-export";
 import { getAdminPilotageDashboard } from "@/lib/dashboard/admin-data";
 import { parseDashboardPeriod } from "@/lib/dashboard/domain";
@@ -10,7 +11,7 @@ export async function GET(request: NextRequest) {
   const period = parseDashboardPeriod(request.nextUrl.searchParams.get("period") || undefined);
   const data = await getAdminPilotageDashboard(period);
   const rows: Array<Array<string | number | null | undefined>> = [
-    ["Dashboard Zayna", data.window.label],
+    [`Dashboard ${brand.name}`, data.window.label],
     ["Période", data.window.start, data.window.end],
     ["Comparaison", data.window.previousStart, data.window.previousEnd],
     [],
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(buildCsv(rows), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="dashboard-zayna-${period}j-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="dashboard-${brand.slug}-${period}j-${new Date().toISOString().slice(0, 10)}.csv"`,
       "Cache-Control": "no-store",
     },
   });

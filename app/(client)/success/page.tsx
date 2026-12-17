@@ -6,6 +6,7 @@ import { Suspense, useEffect } from "react";
 import { motion } from "motion/react";
 import { Check, Home, Package, ShoppingBag } from "lucide-react";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 
 const SuccessPageContent = () => {
   const { resetCart } = useStore();
@@ -25,6 +26,7 @@ const SuccessPageContent = () => {
         transition={{ duration: 0.5 }}
         className="bg-white rounded-2xl flex flex-col gap-8 shadow-2xl p-6 max-w-xl w-full text-center"
       >
+        <Logo href="" className="mx-auto" imageClassName="w-[210px] sm:w-[240px]" priority />
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}

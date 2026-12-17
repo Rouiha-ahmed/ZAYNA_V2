@@ -1,6 +1,12 @@
-# Zayna
+# Aslinaya
 
- Zayna is a Next.js ecommerce/parapharmacy storefront using Clerk for authentication, Prisma for data access, PostgreSQL for persistence, and CMI plus manual payment flows for checkout.
+Aslinaya is a Next.js ecommerce/parapharmacy storefront using Clerk for authentication, Prisma for data access, PostgreSQL for persistence, and CMI plus manual payment flows for checkout.
+
+## Branding
+
+Brand names, descriptions, canonical URL, and asset paths are centralized in `config/brand.ts`.
+The canonical website URL continues to use the existing `NEXT_PUBLIC_BASE_URL` environment variable.
+Official transparent logo, WebP, mark, favicon, Apple Touch icon, and social-sharing assets live in `public/brand` and `app`.
 
 Full project documentation is available in [docs/APPLICATION_DOCUMENTATION.md](./docs/APPLICATION_DOCUMENTATION.md).
 

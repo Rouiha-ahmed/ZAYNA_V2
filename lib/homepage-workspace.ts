@@ -4,6 +4,7 @@ import {
   SiteLinkGroup,
 } from "@prisma/client";
 
+import { brand } from "@/config/brand";
 import type { HomepageDynamicSection } from "@/lib/homepage-sections";
 import {
   resolveDynamicHomepageSections,
@@ -392,7 +393,7 @@ const capturePublishedSnapshot = async (
       ctaLabel: "Explorer la boutique",
       ctaHref: "/shop",
       imageUrl: "/static-assets/banner/banner_1.webp",
-      altText: "Bannière Hero Zayna",
+      altText: `Bannière Hero ${brand.name}`,
       sortOrder: 0,
       isActive: true,
       archivedAt: null,

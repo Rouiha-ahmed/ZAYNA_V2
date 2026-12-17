@@ -80,7 +80,7 @@ test("11. server pagination clamps page size and calculates the database offset"
 });
 
 test("12. customer search covers name, email, card, and address phone", () => {
-  const where = buildCustomerWhere({ search: "zayna" });
+  const where = buildCustomerWhere({ search: "aslinaya" });
   assert.equal(where.OR?.length, 4);
   assert.match(JSON.stringify(where), /fullName/);
   assert.match(JSON.stringify(where), /email/);
@@ -115,7 +115,7 @@ test("16. audit writer stores actor, action, entity and metadata", async () => {
     },
   };
   await writeAuditLog(db as never, {
-    actor: { userId: "admin_1", email: "admin@zayna.ma" },
+    actor: { userId: "admin_1", email: "admin@example.com" },
     action: "loyalty.points_adjusted",
     entity: "User",
     entityId: "customer_1",
@@ -123,7 +123,7 @@ test("16. audit writer stores actor, action, entity and metadata", async () => {
   });
   assert.deepEqual(calls[0], {
     actorUserId: "admin_1",
-    actorEmail: "admin@zayna.ma",
+    actorEmail: "admin@example.com",
     action: "loyalty.points_adjusted",
     entity: "User",
     entityId: "customer_1",
@@ -132,7 +132,7 @@ test("16. audit writer stores actor, action, entity and metadata", async () => {
 });
 
 test("17. CSV export is UTF-8 and neutralizes spreadsheet formulas", () => {
-  const csv = buildCsv([["Client", "Email"], ["=HYPERLINK(\"bad\")", "safe@zayna.ma"]]);
+  const csv = buildCsv([["Client", "Email"], ["=HYPERLINK(\"bad\")", "safe@example.com"]]);
   assert.equal(csv.startsWith("\uFEFF"), true);
   assert.match(csv, /'=HYPERLINK/);
 });

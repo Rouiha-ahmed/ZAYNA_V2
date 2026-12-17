@@ -707,7 +707,7 @@ model StorefrontSettings {
   newArrivalsSubtitle        String   @default("Les derniers ajouts de notre catalogue.")
   brandsTitle                String   @default("Marques partenaires")
   brandsSubtitle             String   @default("Des marques dermo-cosmetiques reconnues.")
-  trustTitle                 String   @default("Pourquoi commander chez Zayna")
+  trustTitle                 String   @default("Pourquoi commander chez Aslinaya")
   trustSubtitle              String   @default("Des engagements clairs pour une experience d'achat fluide.")
   loyaltyBadge               String   @default("Programme fidelite")
   loyaltyTitle               String   @default("Cumulez des avantages a chaque commande")
@@ -722,7 +722,7 @@ model StorefrontSettings {
   newsletterButtonLabel      String   @default("S'abonner")
   newsletterSuccessMessage   String   @default("Merci, votre inscription a bien ete prise en compte.")
   newsletterErrorMessage     String   @default("Impossible de valider votre inscription pour le moment.")
-  footerAboutTitle           String   @default("A propos de Zayna")
+  footerAboutTitle           String   @default("A propos de Aslinaya")
   footerAboutDescription     String   @default("Votre parapharmacie en ligne pour une routine beaute et bien-etre complete.")
   footerQuickLinksTitle      String   @default("Liens rapides")
   footerLegalLinksTitle      String   @default("Informations legales")
@@ -730,7 +730,7 @@ model StorefrontSettings {
   footerContactPhone         String?
   footerContactEmail         String?
   footerContactHours         String?
-  footerCopyrightText        String   @default("ZAYNA. Tous droits reserves.")
+  footerCopyrightText        String   @default("ASLINAYA. Tous droits reserves.")
   featuredCategoriesLimit    Int      @default(8)
   promotionsLimit            Int      @default(10)
   bestSellersLimit           Int      @default(10)

@@ -5,6 +5,7 @@ import {
   PromoDiscountType,
   SiteLinkGroup,
 } from "@prisma/client";
+import { brand } from "../config/brand";
 
 const prisma = new PrismaClient();
 
@@ -164,7 +165,7 @@ const tagSeed = [
   {
     title: "Nos coups de coeur",
     slug: "nos-coups-de-coeur",
-    description: "Selections recommandees par l'equipe Zayna.",
+    description: `Selections recommandees par l'equipe ${brand.name}.`,
   },
 ];
 
@@ -573,12 +574,12 @@ const storefrontSettingsSeed = {
   bestSellersTitle: "Produits les plus commandes",
   bestSellersSubtitle:
     "Les references les plus appreciees par nos clientes cette periode.",
-  newArrivalsTitle: "Nouveautes Zayna",
+  newArrivalsTitle: `Nouveautes ${brand.name}`,
   newArrivalsSubtitle:
     "Decouvrez les derniers ajouts valides par notre equipe.",
   brandsTitle: "Acheter par marque",
   brandsSubtitle: "Retrouvez toutes vos marques preferees au meme endroit.",
-  trustTitle: "Pourquoi choisir Zayna",
+  trustTitle: `Pourquoi choisir ${brand.name}`,
   trustSubtitle:
     "Un accompagnement fiable, une logistique rapide et un service humain.",
   loyaltyBadge: "Carte fidelite",
@@ -589,7 +590,7 @@ const storefrontSettingsSeed = {
   loyaltyCtaHref: "/#contact",
   loyaltyHighlightText: "Conseilleres disponibles 7j/7 pour vous accompagner.",
   loyaltyImageUrl: "/carte-fideliteEEEEE.png",
-  newsletterTitle: "Rejoignez la communaute Zayna",
+  newsletterTitle: `Rejoignez la communaute ${brand.name}`,
   newsletterDescription:
     "Recevez nos offres en avant-premiere, nos conseils routine et nos lancements produits.",
   newsletterPlaceholder: "Saisissez votre e-mail",
@@ -598,7 +599,7 @@ const storefrontSettingsSeed = {
     "Merci. Votre inscription newsletter est confirmee.",
   newsletterErrorMessage:
     "Une erreur est survenue. Merci de reessayer dans quelques instants.",
-  footerAboutTitle: "Zayna Parapharmacie",
+  footerAboutTitle: `${brand.name} Parapharmacie`,
   footerAboutDescription:
     "Produits dermo-cosmetiques, routines et conseils pour prendre soin de vous au quotidien.",
   footerQuickLinksTitle: "Navigation",
@@ -607,7 +608,7 @@ const storefrontSettingsSeed = {
   footerContactPhone: "+212 6 12 34 56 78",
   footerContactEmail: "contact@zayna.ma",
   footerContactHours: "Lun-Sam : 9h00 - 20h00",
-  footerCopyrightText: "ZAYNA. Tous droits reserves.",
+  footerCopyrightText: `${brand.uppercaseName}. Tous droits reserves.`,
   featuredCategoriesLimit: 8,
   promotionsLimit: 10,
   bestSellersLimit: 10,
@@ -625,7 +626,7 @@ const heroSlidesSeed = [
     ctaLabel: "Explorer la boutique",
     ctaHref: "/shop",
     imageUrl: assetUrl("banner", "banner_1.webp"),
-    altText: "Produits para et beaute Zayna",
+    altText: `Produits para et beaute ${brand.name}`,
     sortOrder: 0,
     isActive: true,
   },
@@ -649,7 +650,7 @@ const heroSlidesSeed = [
     ctaLabel: "Activer ma fidelite",
     ctaHref: "/#contact",
     imageUrl: "/carte-fideliteEEEEE.png",
-    altText: "Carte fidelite Zayna",
+    altText: `Carte fidelite ${brand.name}`,
     sortOrder: 2,
     isActive: true,
   },
@@ -1081,7 +1082,7 @@ async function main() {
       key: "social-links",
       type: "social_links" as const,
       title: "Suivez-nous",
-      subtitle: "Retrouvez Zayna sur nos reseaux sociaux.",
+      subtitle: `Retrouvez ${brand.name} sur nos reseaux sociaux.`,
       order: 10,
       config: {},
       limit: 6,

@@ -1,8 +1,64 @@
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import ServerActionRecovery from "@/components/ServerActionRecovery";
+import { absoluteBrandUrl, brand } from "@/config/brand";
+
+const metadataBase = (() => {
+  if (!brand.websiteUrl) return undefined;
+  try {
+    return new URL(brand.websiteUrl);
+  } catch {
+    return undefined;
+  }
+})();
+
+export const metadata: Metadata = {
+  metadataBase,
+  applicationName: brand.name,
+  title: {
+    default: brand.name,
+    template: `%s | ${brand.name}`,
+  },
+  description: brand.description,
+  manifest: "/manifest.webmanifest",
+  alternates: brand.websiteUrl ? { canonical: brand.websiteUrl } : undefined,
+  icons: {
+    icon: [
+      { url: brand.faviconPath, sizes: "any" },
+      { url: brand.iconPath, type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: brand.appleTouchIconPath, type: "image/png", sizes: "180x180" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_MA",
+    siteName: brand.name,
+    title: brand.name,
+    description: brand.description,
+    url: brand.websiteUrl || undefined,
+    images: [
+      {
+        url: brand.socialImagePath,
+        width: 1200,
+        height: 630,
+        alt: `${brand.name} — ${brand.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand.name,
+    description: brand.description,
+    images: [brand.socialImagePath],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#162e6e",
+};
 
 const menuFont = Montserrat({
   subsets: ["latin"],
@@ -12,10 +68,41 @@ const menuFont = Montserrat({
 });
 
 const RootLayout = ({ children }: { children: import("react").ReactNode }) => {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: brand.name,
+    alternateName: brand.uppercaseName,
+    description: brand.description,
+    ...(brand.websiteUrl ? { url: brand.websiteUrl } : {}),
+    publisher: {
+      "@type": "Organization",
+      name: brand.name,
+      ...(brand.websiteUrl
+        ? {
+            url: brand.websiteUrl,
+            logo: absoluteBrandUrl(brand.logoPath),
+          }
+        : {}),
+    },
+  };
+
   return (
     <html lang="fr">
       <body className={`font-poppins antialiased ${menuFont.variable}`}>
-        <ClerkProvider>
+        <ClerkProvider
+          appearance={{
+            layout: {
+              logoImageUrl: brand.logoPath,
+            },
+          }}
+        >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+            }}
+          />
           <ServerActionRecovery />
           {children}
           <Toaster

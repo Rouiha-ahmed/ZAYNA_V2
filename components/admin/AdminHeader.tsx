@@ -4,6 +4,7 @@ import { AlertTriangle, Menu, Package, ShoppingBag } from "lucide-react";
 
 import AdminUserButton from "@/components/admin/AdminUserButton";
 import { Button } from "@/components/ui/button";
+import { brand } from "@/config/brand";
 import type { AdminSidebarItem } from "@/components/admin/AdminSidebar";
 
 type AdminHeaderProps = {
@@ -48,7 +49,7 @@ export default function AdminHeader({
         </span>
 
         <span className="hidden text-slate-300 sm:inline">·</span>
-        <span className="hidden text-xs text-slate-400 sm:inline">Zayna Admin</span>
+        <span className="hidden text-xs text-slate-400 sm:inline">{brand.name} Admin</span>
 
         {/* Spacer */}
         <div className="flex-1" />

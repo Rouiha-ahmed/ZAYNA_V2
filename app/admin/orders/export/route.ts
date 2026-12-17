@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { brand } from "@/config/brand";
 import { buildCsv } from "@/lib/customer-export";
 import {
   getOrdersForExport,
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(buildCsv(rows), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="commandes-zayna-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="commandes-${brand.slug}-${new Date().toISOString().slice(0, 10)}.csv"`,
       "Cache-Control": "no-store",
     },
   });

@@ -1,8 +1,8 @@
-# Zayna Application Documentation
+# Aslinaya Application Documentation
 
 ## 1. Executive Summary
 
-Zayna is an e-commerce parapharmacy application built with Next.js. It includes:
+Aslinaya is an e-commerce parapharmacy application built with Next.js. It includes:
 
 - a public storefront for browsing and buying products
 - customer authentication with Clerk

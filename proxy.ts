@@ -2,7 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 
 export default clerkMiddleware({
   // Clerk builds the base policy with the active Frontend API host. These
-  // additions cover Zayna's remote images, CMI form navigation, and Clerk's
+  // additions cover Aslinaya's remote images, CMI form navigation, and Clerk's
   // current bot/fraud protection hosts without forcing dynamic rendering.
   contentSecurityPolicy: {
     directives: {

@@ -26,12 +26,12 @@ export type RateLimitResult = {
 const MAX_BUCKETS = 10_000;
 const SWEEP_INTERVAL_MS = 60_000;
 const globalRateLimit = globalThis as typeof globalThis & {
-  __zaynaRateLimitStore?: RateLimitStore;
+  __commerceRateLimitStore?: RateLimitStore;
 };
 
 const store =
-  globalRateLimit.__zaynaRateLimitStore ||
-  (globalRateLimit.__zaynaRateLimitStore = {
+  globalRateLimit.__commerceRateLimitStore ||
+  (globalRateLimit.__commerceRateLimitStore = {
     buckets: new Map<string, RateLimitBucket>(),
     lastSweepAt: 0,
   });

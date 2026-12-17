@@ -4,22 +4,26 @@ import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartUserGuard from "@/components/CartUserGuard";
+import Logo from "@/components/Logo";
+import { brand } from "@/config/brand";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: {
-    template: "%s - Zayna",
-    default: "Zayna",
+    template: `%s - ${brand.name}`,
+    default: brand.name,
   },
-  description: "Boutique en ligne Zayna, tout ce dont vous avez besoin au meme endroit.",
+  description: brand.description,
 };
 
 /** Minimal static skeleton shown while Header data loads (rare — cache hit is instant) */
 function HeaderFallback() {
   return (
     <div className="sticky top-0 z-50 border-b border-shop_light_green/20 bg-white/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-[60px] max-w-[1300px] items-center justify-between px-4 md:px-6" />
+      <div className="mx-auto flex h-[72px] max-w-[1300px] items-center justify-between px-4 md:px-6">
+        <Logo priority />
+      </div>
     </div>
   );
 }

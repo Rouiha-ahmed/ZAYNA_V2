@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { ElementType } from "react";
 import type { LoyaltyTier } from "@prisma/client";
+import { brand } from "@/config/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -94,7 +95,7 @@ export default async function LoyaltyPage() {
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-shop_light_green/25 bg-shop_light_green/10 px-3.5 py-1.5 text-xs font-semibold text-shop_btn_dark_green">
             <Star className="h-3.5 w-3.5" />
-            Programme de fidélité Zayna
+            Programme de fidélité {brand.name}
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-shop_dark_green">
             Ma Carte Fidélité
@@ -126,7 +127,7 @@ export default async function LoyaltyPage() {
               <div className="relative flex items-start justify-between">
                 <div>
                   <p className={cn("text-[11px] font-black uppercase tracking-[0.25em] opacity-75", style.text)}>
-                    Zayna Parapharmacie
+                    {brand.name} Parapharmacie
                   </p>
                   <p className={cn("mt-1 text-[11px] uppercase tracking-wider opacity-50", style.text)}>
                     Carte de fidélité
@@ -336,7 +337,7 @@ export default async function LoyaltyPage() {
                   {
                     n: "1",
                     title: "Faites vos achats",
-                    desc: "Commandez vos produits préférés sur Zayna.",
+                    desc: `Commandez vos produits préférés sur ${brand.name}.`,
                   },
                   {
                     n: "2",

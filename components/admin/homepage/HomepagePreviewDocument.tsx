@@ -14,6 +14,7 @@ import type { HomepageDynamicSection } from "@/lib/homepage-sections";
 import {
   buildHomepageDraftData,
   HOMEPAGE_PREVIEW_MESSAGE,
+  HOMEPAGE_PREVIEW_READY_MESSAGE,
   type HomepagePreviewPayload,
 } from "@/lib/homepage-preview";
 import type { HomepageWorkspaceSnapshot } from "@/lib/homepage-workspace";
@@ -53,7 +54,7 @@ export default function HomepagePreviewDocument({
     };
 
     window.addEventListener("message", receivePreview);
-    window.parent.postMessage({ type: "zayna:homepage-preview:ready" }, window.location.origin);
+    window.parent.postMessage({ type: HOMEPAGE_PREVIEW_READY_MESSAGE }, window.location.origin);
     return () => window.removeEventListener("message", receivePreview);
   }, []);
 

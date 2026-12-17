@@ -1,5 +1,6 @@
 import Container from "@/components/Container";
 import Title from "@/components/Title";
+import { brand } from "@/config/brand";
 import React from "react";
 
 const missionPoints = [
@@ -33,7 +34,7 @@ const whyChoosePoints = [
   {
     title: "Programme de fidelite",
     description:
-      "Cumulez des points et profitez de reductions exclusives avec la carte fidelite ZAYNA.",
+      `Cumulez des points et profitez de reductions exclusives avec la carte fidelite ${brand.uppercaseName}.`,
   },
   {
     title: "Qualite et prix justes",
@@ -54,17 +55,17 @@ const AboutPage = () => {
               A propos de nous
             </p>
             <Title className="relative mt-2 text-2xl md:text-4xl font-bold">
-              ZAYNA, votre parapharmacie digitale au Maroc
+              {brand.uppercaseName}, votre parapharmacie digitale au Maroc
             </Title>
             <p className="relative mt-4 text-sm md:text-base text-gray-700 leading-7 max-w-4xl">
-              ZAYNA est une parapharmacie en ligne basee au Maroc, dediee a
+              {brand.uppercaseName} est une parapharmacie en ligne basee au Maroc, dediee a
               votre beaute, votre sante et votre bien-etre au quotidien. Nous
               proposons une selection rigoureuse de produits authentiques issus
               de grandes marques reconnues.
             </p>
             <p className="relative mt-4 text-sm md:text-base text-gray-700 leading-7 max-w-4xl">
               Pensee et developpee par des professionnels passionnes par la
-              sante et le digital, ZAYNA allie expertise pharmaceutique et
+              sante et le digital, {brand.uppercaseName} allie expertise pharmaceutique et
               technologie moderne pour offrir une experience d&apos;achat simple,
               rapide et securisee.
             </p>
@@ -94,14 +95,14 @@ const AboutPage = () => {
                 Une parapharmacie pensee pour vous
               </h2>
               <p className="mt-3 text-sm md:text-base text-gray-700 leading-7">
-                Chez ZAYNA, nous croyons que chacun merite un acces simple et
+                Chez {brand.uppercaseName}, nous croyons que chacun merite un acces simple et
                 equitable a des soins de qualite. Que ce soit pour une routine
                 beaute, un besoin specifique ou une prevention quotidienne,
                 notre application est concue pour repondre a vos exigences avec
                 modernite et confiance.
               </p>
               <p className="mt-4 text-sm md:text-base text-gray-700 leading-7">
-                Rejoignez la communaute ZAYNA et profitez d&apos;une experience
+                Rejoignez la communaute {brand.uppercaseName} et profitez d&apos;une experience
                 d&apos;achat securisee, de produits authentiques et d&apos;un
                 accompagnement professionnel a chaque etape.
               </p>
@@ -110,7 +111,7 @@ const AboutPage = () => {
 
           <section className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-bold text-darkColor">
-              Pourquoi choisir ZAYNA ?
+              Pourquoi choisir {brand.uppercaseName} ?
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {whyChoosePoints.map((item) => (

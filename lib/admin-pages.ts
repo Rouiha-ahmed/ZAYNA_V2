@@ -6,6 +6,7 @@ import {
 } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 
+import { brand } from "@/config/brand";
 import {
   adminOrderStageOptions,
   getAdminDataTag,
@@ -2376,7 +2377,7 @@ const defaultHomepageSettings: AdminHomepagePageData["settings"] = {
   newArrivalsSubtitle: "Les derniers ajouts de notre catalogue.",
   brandsTitle: "Marques partenaires",
   brandsSubtitle: "Des marques dermo-cosmetiques reconnues.",
-  trustTitle: "Pourquoi commander chez Zayna",
+  trustTitle: `Pourquoi commander chez ${brand.name}`,
   trustSubtitle: "Des engagements clairs pour une experience d'achat fluide.",
   loyaltyBadge: "Programme fidelite",
   loyaltyTitle: "Cumulez des avantages a chaque commande",
@@ -2392,7 +2393,7 @@ const defaultHomepageSettings: AdminHomepagePageData["settings"] = {
   newsletterButtonLabel: "S'abonner",
   newsletterSuccessMessage: "Merci, votre inscription a bien ete prise en compte.",
   newsletterErrorMessage: "Impossible de valider votre inscription pour le moment.",
-  footerAboutTitle: "A propos de Zayna",
+  footerAboutTitle: `A propos de ${brand.name}`,
   footerAboutDescription:
     "Votre parapharmacie en ligne pour une routine beaute et bien-etre complete.",
   footerQuickLinksTitle: "Liens rapides",
@@ -2401,7 +2402,7 @@ const defaultHomepageSettings: AdminHomepagePageData["settings"] = {
   footerContactPhone: null,
   footerContactEmail: null,
   footerContactHours: null,
-  footerCopyrightText: "ZAYNA. Tous droits reserves.",
+  footerCopyrightText: `${brand.uppercaseName}. Tous droits reserves.`,
   featuredCategoriesLimit: 8,
   promotionsLimit: 10,
   bestSellersLimit: 10,

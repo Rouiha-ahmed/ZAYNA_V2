@@ -1,3 +1,5 @@
+import { brand } from "@/config/brand";
+
 type OrderConfirmationWhatsAppInput = {
   customerName?: string | null;
   orderNumber: string;
@@ -86,7 +88,7 @@ const buildConfirmationBody = ({
 }: OrderConfirmationWhatsAppInput) => {
   const name = customerName?.trim() || "عميلنا العزيز";
   const orderReference = getPublicOrderReference(orderNumber);
-  return `مرحبا ${name}، تم تسجيل طلبكم لدى Zayna بنجاح. رقم الطلب هو #${orderReference}. شكرا لثقتكم بنا.`;
+  return `مرحبا ${name}، تم تسجيل طلبكم لدى ${brand.name} بنجاح. رقم الطلب هو #${orderReference}. شكرا لثقتكم بنا.`;
 };
 
 const sendTwilioWhatsAppMessage = async (input: {

@@ -2,7 +2,8 @@ import type { HomepageDynamicSection } from "@/lib/homepage-sections";
 import type { HomepageWorkspaceSnapshot } from "@/lib/homepage-workspace";
 import type { StorefrontHomeData, StorefrontShellData } from "@/lib/storefront";
 
-export const HOMEPAGE_PREVIEW_MESSAGE = "zayna:homepage-preview:update";
+export const HOMEPAGE_PREVIEW_MESSAGE = "aslinaya:homepage-preview:update";
+export const HOMEPAGE_PREVIEW_READY_MESSAGE = "aslinaya:homepage-preview:ready";
 
 export type HomepagePreviewPayload = {
   snapshot: HomepageWorkspaceSnapshot;

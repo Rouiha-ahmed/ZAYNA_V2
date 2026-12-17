@@ -11,6 +11,7 @@ import { Monitor, Smartphone, Tablet } from "lucide-react";
 import type { HomepageDynamicSection } from "@/lib/homepage-sections";
 import {
   HOMEPAGE_PREVIEW_MESSAGE,
+  HOMEPAGE_PREVIEW_READY_MESSAGE,
   type HomepagePreviewPayload,
 } from "@/lib/homepage-preview";
 import type { HomepageWorkspaceSnapshot } from "@/lib/homepage-workspace";
@@ -99,7 +100,7 @@ export default function HomepageDraftPreview({
         event.source !== iframeRef.current?.contentWindow ||
         !event.data ||
         typeof event.data !== "object" ||
-        (event.data as { type?: string }).type !== "zayna:homepage-preview:ready"
+        (event.data as { type?: string }).type !== HOMEPAGE_PREVIEW_READY_MESSAGE
       ) {
         return;
       }

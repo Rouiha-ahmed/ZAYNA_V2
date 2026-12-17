@@ -1,6 +1,7 @@
 import { CustomerActivitySegment, LoyaltyTier, Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
+import { brand } from "@/config/brand";
 import { requireAdmin } from "@/lib/admin";
 import { buildCsv } from "@/lib/customer-export";
 import { prisma } from "@/lib/prisma";
@@ -109,7 +110,7 @@ export async function GET(request: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="clients-zayna-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="clients-${brand.slug}-${new Date().toISOString().slice(0, 10)}.csv"`,
       "Cache-Control": "no-store",
     },
   });

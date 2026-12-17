@@ -254,7 +254,7 @@ async function fetchJson<T>(url: string): Promise<T> {
       const response = await fetch(url, {
         headers: {
           accept: "application/json",
-          "user-agent": "zayna-importer/1.0 (+https://heypara.ma)",
+          "user-agent": "aslinaya-importer/1.0 (+https://heypara.ma)",
         },
       });
 

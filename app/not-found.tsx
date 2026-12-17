@@ -1,4 +1,5 @@
 import Logo from "@/components/Logo";
+import { brand } from "@/config/brand";
 import Link from "next/link";
 import React from "react";
 
@@ -23,7 +24,7 @@ const NotFoundPage = () => {
               href="/"
               className="w-full flex items-center justify-center px-4 py-2 border border-transparent text-sm font-semibold rounded-md text-white bg-shop_dark_green/80 hover:bg-shop_dark_green focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amazonOrangeDark hoverEffect"
             >
-              Go to Shopcart&apos;s home page
+              Retour a l&apos;accueil {brand.name}
             </Link>
             <Link
               href="/help"

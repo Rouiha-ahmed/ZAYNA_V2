@@ -18,6 +18,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import AdminUserButton from "@/components/admin/AdminUserButton";
+import Logo from "@/components/Logo";
 import { cn } from "@/lib/utils";
 
 export type AdminSidebarItem = {
@@ -174,9 +175,12 @@ export default function AdminSidebar({
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/55">
                 Espace Admin
               </p>
-              <Link href="/admin" className="mt-1 block text-xl font-semibold tracking-tight">
-                Zayna Control
-              </Link>
+              <Logo
+                href="/admin"
+                className="mt-2 rounded-xl bg-white/95 px-2 py-1 shadow-sm"
+                imageClassName="w-[145px]"
+                priority
+              />
             </div>
 
             <div className="flex items-center gap-2">

@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { brand } from "@/config/brand";
 import type { AdminPromoCodeItem } from "@/lib/promos/admin-data";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +55,7 @@ export default function PromoCodeDrawer({
 
   const generateCode = () => {
     const suffix = Math.random().toString(36).slice(2, 8).toUpperCase();
-    setCode(`ZAYNA-${suffix}`);
+    setCode(`${brand.uppercaseName}-${suffix}`);
   };
 
   return (

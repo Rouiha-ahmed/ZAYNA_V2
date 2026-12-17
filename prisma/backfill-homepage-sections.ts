@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { brand } from "../config/brand";
 
 const prisma = new PrismaClient();
 
@@ -14,7 +15,7 @@ const defaultSettings = {
   newArrivalsSubtitle: "Les derniers ajouts de notre catalogue.",
   brandsTitle: "Marques partenaires",
   brandsSubtitle: "Des marques dermo-cosmetiques reconnues.",
-  trustTitle: "Pourquoi commander chez Zayna",
+  trustTitle: `Pourquoi commander chez ${brand.name}`,
   trustSubtitle: "Des engagements clairs pour une experience d'achat fluide.",
   loyaltyBadge: "Programme fidelite",
   loyaltyTitle: "Cumulez des avantages a chaque commande",
@@ -202,7 +203,7 @@ async function main() {
       key: "social-links",
       type: "social_links" as const,
       title: "Suivez-nous",
-      subtitle: "Retrouvez Zayna sur nos reseaux sociaux.",
+      subtitle: `Retrouvez ${brand.name} sur nos reseaux sociaux.`,
       order: 10,
       config: {},
       ctaLabel: null,

@@ -29,6 +29,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { HomepageDynamicSection } from "@/lib/homepage-sections";
+import { brand } from "@/config/brand";
 import type {
   HomepageDraftSection,
   HomepageEditorData,
@@ -208,7 +209,7 @@ export default function HomepageVisualEditor({ data }: { data: HomepageEditorDat
         <div className="px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-400"><span>Homepage</span><span>›</span><span>Zayna Admin</span></div>
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-400"><span>Homepage</span><span>›</span><span>{brand.name} Admin</span></div>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">Éditeur de la homepage</h1>
             </div>
             <div className="flex flex-wrap items-center gap-2">

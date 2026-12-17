@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { brand } from "@/config/brand";
 
 const LoyaltyCardPromo = () => {
   return (
@@ -10,7 +11,7 @@ const LoyaltyCardPromo = () => {
         <div className="relative grid gap-5 md:grid-cols-[0.95fr,1.25fr] items-center p-5 md:p-8">
           <div className="space-y-3 md:space-y-4">
             <p className="inline-flex rounded-full border border-cyan-500/35 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-cyan-700">
-              Carte Fidelite ZAYNA
+              Carte Fidelite {brand.uppercaseName}
             </p>
             <h2 className="text-2xl md:text-4xl font-extrabold leading-tight text-cyan-950">
               Demandez la carte et cumulez des avantages a chaque commande
@@ -35,7 +36,7 @@ const LoyaltyCardPromo = () => {
           <div className="relative">
             <Image
               src="/carte-fideliteEEEEE.png"
-              alt="Promotion carte fidelite ZAYNA"
+              alt={`Promotion carte fidelite ${brand.uppercaseName}`}
               width={1600}
               height={900}
               className="h-64 w-full object-contain object-center md:h-[420px] lg:h-[500px]"
