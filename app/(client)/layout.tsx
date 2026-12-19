@@ -7,7 +7,8 @@ import CartUserGuard from "@/components/CartUserGuard";
 import Logo from "@/components/Logo";
 import { brand } from "@/config/brand";
 
-export const revalidate = 300;
+// Render the database-backed storefront on demand. Explicit data caches remain active.
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: {

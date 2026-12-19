@@ -21,6 +21,18 @@ Copy `.env.example` to the server's protected environment store; do not commit `
 
 The `HEYPARA_*` variables affect only the offline import script and are not needed by the running storefront.
 
+## Railway deployment
+
+Use PostgreSQL 16, an application service with one replica and a persistent media volume. Set the repository root and deployment branch to `category-reorder` (or the production branch once merged). The `railway.json` file specifies Railpack, `npm run build`, `npm run db:deploy` as the pre-deploy command, `npm start -- --hostname 0.0.0.0 --port $PORT` and `/api/health`. Set `RAILPACK_NODE_NPM_INSTALL` to `npm ci --include=dev`; Node and npm are specified in `package.json`.
+
+Set `DATABASE_URL` to the private database reference (`${{Postgres.DATABASE_URL}}`, adjusting the service name). Leave `DATABASE_URL_POOLED` empty unless a pooler is configured. The Prisma migration CLI remains installed with production dependencies. The build renders database-backed routes on demand, and migrations execute during pre-deploy when the private network is available.
+
+Mount the application volume at `/data/media` and set `MEDIA_STORAGE_PATH=/data/media`. The startup initializer creates the media directories without overwriting existing files. Bundled `public/static-assets` and legacy `images` remain available through their existing URLs as read fallbacks. New uploads and thumbnails are written to the volume and served dynamically. If migrating files that exist only on a previous local filesystem, copy those files into the corresponding volume subdirectories before opening the store. Back up the database and media volume independently.
+
+Use `npm run db:deploy` for schema changes. `db:seed`, `db:setup`, `db:migrate` and `db:push` are development commands and are blocked in production and on Railway. The demo seed deletes existing application records. Set an admin allowlist with a real production Clerk account.
+
+Generate a domain in Railway or configure a custom domain and its DNS verification records. Set `NEXT_PUBLIC_BASE_URL` and the matching Clerk production keys before rebuilding; enable CMI and WhatsApp only with their provider configuration verified. Use a separate staging environment for integration checks before production.
+
 ## Monitoring and scheduled work
 
 - `GET /api/health` checks the application and a lightweight `SELECT 1` database query. It returns only `{"status":"ok"}` or `{"status":"unavailable"}` and must not be publicly cached.
@@ -37,4 +49,6 @@ After an HTTPS staging environment exists, verify Clerk sign-in/sign-out/admin d
 
 ## Known development-tool advisory
 
-As of 2026-10-07, `npm audit --omit=dev` reports zero vulnerabilities. A full audit still reports the high-severity `braces` stack-exhaustion advisory through `eslint-config-next` and the shadcn/ts-morph/fast-glob toolchain. No patched `braces` npm release is available, and npm's proposed `--force` resolution downgrades shadcn across a breaking boundary. These packages are development/build tools and are omitted from the production runtime. Recheck this advisory during routine dependency maintenance and upgrade normally when the upstream toolchains publish compatible fixes.
+As of 2026-12-19, `npm audit --omit=dev` reports zero vulnerabilities. Prisma CLI and Client are pinned to 6.19.2; scoped overrides for Prisma's `deepmerge-ts` and `effect` dependencies resolve security advisories while retaining the Prisma 6 CLI. Client generation, schema validation and migration deployment were verified with these overrides. Recheck the overrides when updating Prisma to a release with patched upstream dependencies.
+
+The 2026-10-07 full audit reported the high-severity `braces` stack-exhaustion advisory through `eslint-config-next` and the shadcn/ts-morph/fast-glob development toolchain. Recheck development-tool advisories during routine maintenance and upgrade normally when the upstream toolchains publish compatible fixes.

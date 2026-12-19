@@ -1,3 +1,4 @@
+import "../scripts/assert-development-db.mjs";
 import {
   PaymentMethod,
   PrismaClient,

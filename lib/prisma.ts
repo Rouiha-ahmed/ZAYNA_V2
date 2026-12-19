@@ -9,23 +9,11 @@ const directDatabaseUrl = process.env.DATABASE_URL?.trim();
 const runtimeDatabaseUrl = pooledDatabaseUrl || directDatabaseUrl;
 
 function createPrismaClient() {
-  if (!runtimeDatabaseUrl) {
-    throw new Error(
-      "Prisma database URL is missing. Set DATABASE_URL in the environment. DATABASE_URL_POOLED is optional."
-    );
-  }
-
   return new PrismaClient({
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
-    datasources: {
-      db: {
-        // In production use the pooled Neon connection (PgBouncer)
-        // which keeps a warm pool and avoids cold-start latency.
-        // DATABASE_URL_POOLED must include ?pgbouncer=true
-        // DATABASE_URL is used for local dev and migrations (no pgbouncer).
-        url: runtimeDatabaseUrl,
-      },
-    },
+    // Prisma resolves and validates the datasource when a query is executed.
+    // Module loading (including Next.js build analysis) needs no connection.
+    ...(runtimeDatabaseUrl ? { datasources: { db: { url: runtimeDatabaseUrl } } } : {}),
   });
 }
 

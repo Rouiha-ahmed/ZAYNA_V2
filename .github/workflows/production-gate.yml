@@ -3,7 +3,7 @@ name: Production gate
 on:
   pull_request:
   push:
-    branches: [main, master]
+    branches: [main, master, category-reorder]
 
 permissions:
   contents: read
@@ -71,5 +71,11 @@ jobs:
       - name: Apply database migrations
         run: npx prisma migrate deploy
 
-      - name: Build production application
+      - name: Build production application without database access
+        env:
+          DATABASE_URL: postgresql://unused:unused@127.0.0.1:1/unused
+          DATABASE_URL_POOLED: ""
         run: npm run build
+
+      - name: Verify production media persistence
+        run: npm run test:media-production

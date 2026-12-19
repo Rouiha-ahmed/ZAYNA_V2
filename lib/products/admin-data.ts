@@ -1,7 +1,6 @@
 import { Prisma, type ProductLifecycleStatus } from "@prisma/client";
-import { access } from "node:fs/promises";
-import path from "node:path";
 
+import { findMediaFile } from "@/lib/media-storage";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
 import {
@@ -180,13 +179,9 @@ type OperationsRecord = Prisma.ProductGetPayload<{
 const isPrimaryImageResolvable = async (url: string | null | undefined) => {
   if (!url || !isValidProductImageReference(url)) return false;
   if (!url.startsWith("/static-assets/products/")) return true;
-  const relative = url.slice("/static-assets/".length);
-  const target = path.join(process.cwd(), "public", "static-assets", relative);
-  const root = path.join(process.cwd(), "public", "static-assets", "products");
-  if (!target.startsWith(root)) return false;
+  const segments = url.slice("/static-assets/".length).split("/");
   try {
-    await access(target);
-    return true;
+    return Boolean(await findMediaFile(segments));
   } catch {
     return false;
   }

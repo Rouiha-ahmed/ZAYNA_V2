@@ -72,6 +72,8 @@ npm run db:push
 
 ## 7. Insert demo data
 
+The demo seed deletes existing application records. Run it only on a disposable development database. For staging and production, use `npm run db:deploy` and restore or import data separately. The development commands are blocked in production and on Railway.
+
 ```bash
 npm run db:seed
 ```

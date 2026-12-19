@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import AdminShell from "@/components/admin/AdminShell";
 import { getAdminIdentity, getAdminShellMetrics } from "@/lib/admin";
 
+export const revalidate = 0;
+
 export default async function AdminLayout({
   children,
 }: Readonly<{

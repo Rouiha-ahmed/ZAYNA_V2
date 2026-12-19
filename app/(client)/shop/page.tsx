@@ -12,8 +12,6 @@ const getQueryValue = (
   return Array.isArray(value) ? value[0] : value;
 };
 
-export const revalidate = 300;
-
 const ShopPage = async ({
   searchParams,
 }: {

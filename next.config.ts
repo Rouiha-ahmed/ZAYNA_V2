@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.blob.vercel-storage.com" },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/static-assets/:path*", destination: "/api/media/:path*" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

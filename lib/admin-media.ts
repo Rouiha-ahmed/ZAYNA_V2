@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
+import { unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import sharp from "sharp";
@@ -11,9 +11,9 @@ import {
   validateProductImageBatch,
 } from "@/lib/upload-limits";
 
-export type UploadDirectory = "brands" | "products" | "categories" | "homepage";
+import { ensureMediaDirectory, findWritableMediaFile, type MediaDirectory } from "@/lib/media-storage";
 
-const IMAGE_ROOT = path.join(process.cwd(), "public", "static-assets");
+export type UploadDirectory = Exclude<MediaDirectory, "banner">;
 const BRAND_LOGO_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const BRAND_LOGO_FORMATS = new Set(["png", "jpeg", "webp"]);
 
@@ -109,8 +109,6 @@ export const saveOptimizedImage = async (
     .replace(/^-|-$/g, "") || directory;
   const fileStem = `${safeBaseName}-${Date.now()}-${randomUUID().slice(0, 8)}`;
   const rule = IMAGE_RULES[directory];
-  const targetDirectory = path.join(IMAGE_ROOT, directory);
-  const thumbnailsDirectory = path.join(targetDirectory, "thumbs");
   const optimizedBuffer = await sharp(sourceBuffer, {
     failOn: "warning",
     limitInputPixels: MAX_IMAGE_INPUT_PIXELS,
@@ -139,14 +137,18 @@ export const saveOptimizedImage = async (
     })
     .toBuffer();
 
-  await mkdir(targetDirectory, { recursive: true });
-  await mkdir(thumbnailsDirectory, { recursive: true });
+  const targetDirectory = await ensureMediaDirectory(directory);
+  const thumbnailsDirectory = await ensureMediaDirectory(directory, true);
 
   const fileName = `${fileStem}.webp`;
-  await Promise.all([
-    writeFile(path.join(targetDirectory, fileName), optimizedBuffer),
-    writeFile(path.join(thumbnailsDirectory, fileName), thumbnailBuffer),
-  ]);
+  const originalPath = path.join(targetDirectory, fileName);
+  await writeFile(originalPath, optimizedBuffer, { flag: "wx" });
+  try {
+    await writeFile(path.join(thumbnailsDirectory, fileName), thumbnailBuffer, { flag: "wx" });
+  } catch (error) {
+    await unlink(originalPath);
+    throw error;
+  }
 
   return {
     url: `/static-assets/${directory}/${fileName}`,
@@ -154,44 +156,22 @@ export const saveOptimizedImage = async (
   };
 };
 
-const toStoredAssetPaths = (url: string) => {
-  if (!url.startsWith("/static-assets/")) {
-    return [];
-  }
-
-  const relativePath = url.slice("/static-assets/".length);
-  const [directory, ...rest] = relativePath.split("/");
-  const fileName = rest.join("/");
-
-  if (!directory || !fileName || fileName.startsWith("thumbs/")) {
-    return [];
-  }
-
-  const originalPath = path.join(IMAGE_ROOT, directory, fileName);
-  const thumbnailPath = path.join(IMAGE_ROOT, directory, "thumbs", path.basename(fileName));
-
-  if (!originalPath.startsWith(IMAGE_ROOT) || !thumbnailPath.startsWith(IMAGE_ROOT)) {
-    return [];
-  }
-
-  return [originalPath, thumbnailPath];
-};
-
 export const deleteStoredAsset = async (url: string | null | undefined) => {
-  if (!url) {
-    return;
-  }
+  if (!url?.startsWith("/static-assets/")) return;
 
-  const targetPaths = toStoredAssetPaths(url);
+  const segments = url.slice("/static-assets/".length).split("/");
+  if (segments.length !== 2) return;
+
+  const [directory, fileName] = segments;
+  const files = await Promise.all([
+    findWritableMediaFile([directory, fileName]),
+    findWritableMediaFile([directory, "thumbs", fileName]),
+  ]);
 
   await Promise.all(
-    targetPaths.map((targetPath) =>
-      unlink(targetPath).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== "ENOENT") {
-          throw error;
-        }
-      })
-    )
+    files.map((file) => file && unlink(file).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+    })),
   );
 };
 

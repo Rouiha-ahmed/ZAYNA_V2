@@ -1,17 +1,7 @@
 import CategoryProducts from "@/components/CategoryProducts";
 import Container from "@/components/Container";
 import { notFound } from "next/navigation";
-import {
-  getAllCategorySlugs,
-  getCategories,
-  searchProducts,
-} from "@/lib/queries";
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-  const slugs = await getAllCategorySlugs();
-  return slugs.map((slug) => ({ slug }));
-}
+import { getCategories, searchProducts } from "@/lib/queries";
 
 const CategoryPage = async ({
   params,
