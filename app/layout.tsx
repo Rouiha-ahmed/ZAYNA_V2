@@ -92,7 +92,7 @@ const RootLayout = ({ children }: { children: import("react").ReactNode }) => {
       <body className={`font-poppins antialiased ${menuFont.variable}`}>
         <ClerkProvider
           appearance={{
-            layout: {
+            options: {
               logoImageUrl: brand.logoPath,
             },
           }}
